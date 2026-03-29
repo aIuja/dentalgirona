@@ -1,0 +1,1527 @@
+/* =========================================
+   VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary: #009490; /* Su verde/turquesa corporativo */
+    --secondary: #5c7876; /* Su gris-azulado para textos secundarios */
+    --accent: #f4f7f6; /* Fondo gris claro (lo mantenemos elegante) */
+    --border: #e2e2e2;
+    --text-main: #31403f; /* Su color de texto oscuro original */
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+body { background-color: #ffffff; color: var(--text-main); line-height: 1.6;scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE y Edge */ }
+html { scroll-behavior: smooth;scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE y Edge */ }
+a { text-decoration: none; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+/* =========================================
+   LAYOUT & UTILITIES
+   ========================================= */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-padding { padding: 100px 0; }
+.btn { padding: 12px 24px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; display: inline-block; cursor: pointer; }
+.btn-primary { background: var(--primary); color: var(--white); border: 1px solid var(--primary); }
+.btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.btn:hover { opacity: 0.8; transform: translateY(-1px); }
+
+/* =========================================
+   HEADER & NAV
+   ========================================= */
+header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2000; }
+nav { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+.nav-menu { display: flex; list-style: none; gap: 24px; }
+.nav-menu a { color: var(--text-main); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; }
+.nav-menu a:hover { color: var(--secondary); }
+.nav-cta { display: flex; gap: 12px; align-items: center; }
+
+
+/* =========================================
+   HERO PREMIUM MINIMALISTA
+   ========================================= */
+.hero-premium {
+    position: relative;
+    height: 75vh; /* Ocupa TOTA la pantalla sempre */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* Gestió del Vídeo de Fons */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hero-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Assegura que el vídeo cobreixi tot sense deformar-se */
+}
+
+/* El truc del "Look Pro": Degradat en lloc de capa sòlida */
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Degradat suau des de baix (negre) cap a dalt (transparent) per llegir el text */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 50%, rgba(0, 146, 134, 0.142) 100%);
+}
+
+/* Contenidor i Textos */
+.hero-container {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    align-items: center; /* Centrat vertical */
+    justify-content: center; /* Centrat horitzontal */
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+/* Subtítol elegant (petit i espaiat) */
+.hero-tagline {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+}
+
+/* Títol Principal */
+.hero-title {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+/* Descripció */
+.hero-desc {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Botons del Hero */
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-hero-primary {
+    background-color: var(--primary); /* El teu color corporatiu */
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary);
+}
+
+.btn-hero-primary:hover {
+    background-color: transparent;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Botó efecte vidre (Glassmorphism) */
+.btn-hero-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-hero-glass:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+/* Hero més curt per a pàgines interiors */
+.hero-premium.hero-short {
+    height: 70vh; /* Ocupa només el 70% de l'alçada per veure contingut a sota */
+}
+
+/* Ajust per mòbil */
+@media (max-width: 768px) {
+    .hero-premium.hero-short {
+        height: 60vh;
+    }
+    
+    .hero-premium.hero-short .hero-title {
+        font-size: 2.5rem !important; /* Títol una mica més petit en mòbil per pàgines interiors */
+    }
+}
+
+/* =========================================
+   RESPONSIVE (MÒBIL I TABLET)
+   ========================================= */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3rem; /* Títol més petit */
+    }
+    
+    .hero-tagline {
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+    }
+
+    .hero-desc {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .hide-mobile {
+        display: none; /* Amaguem salts de línia forçats */
+    }
+
+    .hero-actions {
+        flex-direction: column; /* Botons un sobre l'altre */
+        width: 100%;
+    }
+
+    .btn-hero-primary, .btn-hero-glass {
+        width: 100%; /* Botons ocupen tot l'ample */
+        text-align: center;
+        padding: 14px 0;
+    }
+    
+    .scroll-indicator {
+        bottom: 20px; /* Més amunt en mòbil */
+    }
+}
+/* =========================================
+   SERVICES GRID
+   ========================================= */
+/* =========================================
+   GRID SERVICIOS - ESTÉTICA ARQUITECTÓNICA
+   ========================================= */
+
+/* El Grid Container: Fondo gris claro para crear las líneas de separación */
+.grid-treatments { 
+    display: grid; 
+    /* LA CLAVE: Cambiamos a 3 columnas para que encajen los 6 tratamientos perfectos */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1px; 
+    background: var(--border); 
+    border: 1px solid var(--border); 
+}
+
+/* La Tarjeta Individual */
+.treatment-card { 
+    background: var(--white); 
+    height: 280px; /* Altura fija elegante */
+    position: relative;
+    overflow: hidden; 
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+/* Contenedor interno para centrar y animar */
+.card-inner {
+    padding: 40px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Alineado arriba como en tu foto */
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Número pequeño (01, 02...) */
+.treatment-card .number { 
+    font-size: 0.75rem; 
+    color: #b0b0b0; 
+    font-weight: 400; 
+    margin-bottom: 30px; 
+    display: block;
+    transition: color 0.3s;
+}
+
+/* Título (IMPLANTES DENTALES) */
+.treatment-card h3 { 
+    font-size: 0.95rem; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    font-weight: 700; 
+    color: var(--primary);
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Texto Oculto (Descripción) */
+.card-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.1s; /* Pequeño delay */
+    margin-top: 20px;
+}
+
+.card-hidden p {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.read-more-btn {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 1px solid var(--primary);
+    padding-bottom: 2px;
+    color: var(--primary);
+}
+
+/* --- INTERACCIÓN (HOVER & ACTIVE) --- */
+
+/* Al pasar ratón (Desktop) o Click (Móvil) */
+.treatment-card:hover, .treatment-card.active {
+    background: #fcfcfc; /* Un cambio muy sutil de fondo */
+}
+
+/* Movemos todo el contenido hacia arriba */
+.treatment-card:hover .card-inner, .treatment-card.active .card-inner {
+    transform: translateY(-20px); /* Sube suavemente */
+}
+
+/* Revelamos el texto */
+.treatment-card:hover .card-hidden, .treatment-card.active .card-hidden {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.treatment-card:hover .number, .treatment-card.active .number {
+    color: var(--primary); /* El número se oscurece al activar */
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* =========================================
+   BLOG
+   ========================================= */
+.blog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+.blog-header h2 { font-size: 2.5rem; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.article { border-bottom: 1px solid var(--border); padding-bottom: 30px; }
+.article img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 25px; filter: grayscale(100%); transition: 0.5s; }
+.article:hover img { filter: grayscale(0%); }
+.article h3 { font-size: 1.4rem; margin-bottom: 15px; font-weight: 600; line-height: 1.3; }
+.article p { font-size: 0.95rem; color: var(--secondary); margin-bottom: 20px; }
+.read-more, .read-more-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+
+
+/* =========================================
+   TRUST (NUEVA SECCIÓN CON IMAGEN)
+   ========================================= */
+.trust-section { border-top: 1px solid var(--border); }
+.trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.trust-title { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
+.trust-subtitle { font-size: 1.8rem; margin-bottom: 15px; color: var(--primary); }
+.trust-text { color: var(--secondary); margin-bottom: 20px; font-size: 1.05rem; }
+.trust-image img { width: 100%; height: auto; border-radius: 8px; transition: 0.5s; }
+
+/* =========================================
+   GALERÍA PREMIUM
+   ========================================= */
+.gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; }
+.gallery-header h2 { font-size: 2.5rem; max-width: 500px; line-height: 1.1; }
+.gallery-desc { max-width: 400px; color: var(--secondary); font-size: 1rem; text-align: right; }
+
+.gallery-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.gallery-item { 
+    position: relative; 
+    height: 300px; 
+    overflow: hidden; 
+    border-radius: 4px; 
+    cursor: zoom-in; 
+}
+
+.gallery-item img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.8s ease; 
+}
+
+.gallery-item:hover img { 
+    transform: scale(1.1); /* Zoom suave al pasar ratón */
+}
+
+/* Efecto Overlay (Texto sobre imagen) */
+.gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.gallery-item:hover .overlay { opacity: 1; }
+.gallery-item .overlay p { color: white; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ESTILOS DEL LIGHTBOX (Pantalla completa) */
+.lightbox {
+    display: none; 
+    position: fixed; 
+    z-index: 3000; /* Z-index muy alto para estar sobre todo */
+    padding-top: 0; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.95); 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    /* Flexbox para centrado perfecto */
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.show { opacity: 1; }
+
+.lightbox-content {
+    margin: 0;
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: 100;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-btn:hover { color: #bbb; }
+
+/* =========================================
+   FAQ
+   ========================================= */
+.faq-section { background: var(--accent); margin-bottom: 100px; }
+.faq-item { border-bottom: 1px solid #ddd; padding: 30px 0; }
+.faq-item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary span { font-size: 1.5rem; }
+.faq-item details[open] div { padding-top: 25px; color: var(--secondary); font-size: 1rem; max-width: 900px; }
+
+/* =========================================
+   FOOTER (4 Columnes)
+   ========================================= */
+footer { 
+    background: #0a0a0a; /* Fons fosc premium */
+    color: #ffffff; 
+    padding: 80px 0 30px 0; 
+    font-size: 0.9rem;
+}
+
+.footer-grid { 
+    display: grid; 
+    /* Canviem a 4 columnes iguals com a la imatge */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 40px; 
+    align-items: start;
+}
+
+/* Títols de columna (dental girona, contacte, etc.) */
+.footer-title { 
+    text-transform: lowercase; /* Com a la imatge, tot en minúscules */
+    font-size: 1.1rem; 
+    margin-bottom: 25px; 
+    color: #ffffff; 
+    font-weight: 500; 
+}
+
+/* Enllaços i llistes */
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a { 
+    color: #b0b0b0; 
+    text-decoration: none; 
+    transition: color 0.3s; 
+    text-transform: lowercase; /* Minúscules com a la imatge */
+}
+.footer-links a:hover { color: var(--primary); }
+
+/* Informació de text (Adreça, horaris...) */
+.footer-info p {
+    color: #b0b0b0;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    text-transform: lowercase;
+}
+.footer-info a {
+    color: #b0b0b0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.footer-info a:hover { color: var(--primary); }
+
+.time-slot {
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+/* Barra inferior (Copyright + Cookies settings) */
+.footer-bottom { 
+    margin-top: 60px; 
+    padding-top: 20px; 
+    border-top: 1px solid #222; 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.75rem; 
+    color: #666;
+}
+
+.cookies-link {
+    color: #666;
+    text-decoration: none;
+}
+.cookies-link:hover { color: #fff; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .footer-grid { 
+        grid-template-columns: repeat(2, 1fr); /* 2 columnes en Tablet */
+        gap: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid { 
+        grid-template-columns: 1fr; /* 1 columna en Mòbil */
+        gap: 40px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+/* =========================================
+   LOGOTIPOS Y RESPONSIVE (BLINDADO)
+   ========================================= */
+
+/* 1. Comportamiento del enlace del logo */
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    position: relative;
+    z-index: 2000; /* ¡CLAVE! Mantiene el logo por encima del menú móvil al abrirlo */
+}
+
+/* 2. Tamaño por defecto (Ordenador) */
+.img-logo-header {
+    max-width: 120px; /* Ajusta este número según lo ancho que sea tu logo */
+    height: auto;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.img-logo-footer {
+    max-width: 240px;
+    height: auto;
+    display: block;
+}
+
+/* 3. Comportamiento en Teléfono (Responsive) */
+@media (max-width: 1300px) {
+    .img-logo-header {
+        max-width: 140px !important; /* Lo hacemos más pequeño para que no pise la "X" del menú */
+    }
+    
+    .img-logo-footer {
+        max-width: 180px !important;
+        margin: 0 auto; /* Lo centramos en el pie de página para móviles */
+    }
+    
+    /* Centramos todo el bloque de marca en el footer para móviles */
+    .footer-brand {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+}
+
+
+
+
+
+
+/* =======================================================
+   CONTACTO.HTML
+   ======================================================= */
+/* =========================================
+   PÁGINA DE CONTACTO PREMIUM
+   ========================================= */
+
+.page-hero {
+    position: relative;
+    /* Altura controlada: ni muy grande ni muy pequeña */
+    height: 30vh; 
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Imagen de fondo limpia con efecto parallax (fija al hacer scroll) */
+    background-image: url('img/trat.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Esto da el toque "pro" */
+    
+    color: white;
+    overflow: hidden;
+    margin-bottom: 50px; /* Separación con el contenido de abajo */
+}
+
+/* Capa oscura para que el texto blanco resalte perfectamente */
+.page-hero .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Oscurece la foto al 60% */
+    z-index: 1;
+}
+
+/* Contenido por encima de la capa oscura */
+.page-hero .container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+/* Tipografía elegante */
+.page-hero .subtitle {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.page-hero h1 {
+    font-size: 3.5rem; /* Grande y minimalista */
+    font-weight: 300; /* Letra fina (premium) */
+    color: white;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.page-hero p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* Ajuste Móvil */
+@media (max-width: 768px) {
+    .page-hero {
+        height: 50vh;
+        background-attachment: scroll; /* En móvil quitamos parallax por rendimiento */
+    }
+    .page-hero h1 {
+        font-size: 2.5rem;
+    }
+}
+.contact-page-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: flex-start; }
+
+.contact-page-info .info-block { margin-bottom: 40px; }
+.contact-page-info h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--secondary); margin-bottom: 10px; font-weight: 700; }
+.contact-page-info p { font-size: 1.1rem; line-height: 1.5; margin-bottom: 5px; }
+.info-link { font-size: 1.2rem; font-weight: 600; color: var(--primary); border-bottom: 1px solid transparent; transition: 0.3s; }
+.info-link:hover { border-bottom: 1px solid var(--primary); }
+
+/* Formulario High-End */
+.premium-form { background: #fff; padding: 50px; border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.03); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+
+.input-group { position: relative; margin-bottom: 30px; }
+.form-row .input-group { margin-bottom: 0; }
+
+.premium-form input, .premium-form textarea, .premium-form select {
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1rem;
+    color: var(--primary);
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background: transparent;
+    outline: none;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.premium-form textarea { resize: vertical; min-height: 40px; }
+.premium-form select { color: var(--secondary); cursor: pointer; padding-right: 20px; }
+
+/* Animación de la etiqueta flotante (estilo minimalista) */
+.premium-form label {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    font-size: 1rem;
+    color: #999;
+    transition: 0.3s ease;
+    pointer-events: none;
+}
+.date-label { top: -20px !important; font-size: 0.75rem !important; color: var(--secondary) !important; text-transform: uppercase; letter-spacing: 1px; }
+
+.premium-form input:focus, .premium-form textarea:focus { border-bottom: 1px solid var(--primary); }
+.premium-form input:focus ~ label, .premium-form input:not(:placeholder-shown) ~ label,
+.premium-form textarea:focus ~ label, .premium-form textarea:not(:placeholder-shown) ~ label {
+    top: -20px;
+    font-size: 0.75rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CHECKBOX DE PRIVACIDAD PERSONALIZADO
+   ========================================= */
+.legal-group { margin: 15px 0 30px 0; }
+
+.checkbox-container { 
+    display: flex; 
+    position: relative; 
+    padding-left: 30px; 
+    cursor: pointer; 
+    user-select: none; 
+    align-items: center; 
+    min-height: 20px;
+}
+
+/* Ocultar el feo del navegador */
+.checkbox-container input { 
+    position: absolute; 
+    opacity: 0; 
+    cursor: pointer; 
+    height: 0; 
+    width: 0; 
+appearance: none !important; /* Fuerza a iOS/Safari a quitar su estilo */
+}
+
+/* Nuestro cuadrado elegante */
+.checkmark { 
+    position: absolute; 
+    top: 50%; 
+    left: 0;
+    transform: translateY(-50%);
+    height: 18px; 
+    width: 18px; 
+    border: 1px solid #ccc; 
+    border-radius: 3px; 
+    transition: 0.2s; 
+    background: transparent; 
+}
+
+.checkbox-container:hover input ~ .checkmark { border-color: var(--primary); }
+.checkbox-container input:checked ~ .checkmark { background-color: var(--primary); border-color: var(--primary); }
+
+/* La "V" de checkeado */
+.checkmark:after { content: ""; position: absolute; display: none; }
+.checkbox-container input:checked ~ .checkmark:after { display: block; }
+.checkbox-container .checkmark:after { 
+    left: 5px; 
+    top: 2px; 
+    width: 4px; 
+    height: 8px; 
+    border: solid white; 
+    border-width: 0 2px 2px 0; 
+    transform: rotate(45deg); 
+}
+
+.legal-text { font-size: 0.85rem; color: var(--secondary); line-height: 1.4; }
+.legal-text a { color: var(--primary); text-decoration: underline; font-weight: 500; }
+
+/* Mapa */
+.map-section { line-height: 0; }
+
+/* Responsive Contacto */
+@media (max-width: 900px) {
+    .page-hero h1 { font-size: 3rem !important; }
+    .contact-page-layout { grid-template-columns: 1fr; gap: 40px; }
+    .contact-page-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .premium-form { padding: 30px 20px; }
+    .form-row { grid-template-columns: 1fr; gap: 0px; }
+    .form-row .input-group { margin-bottom: 30px; }
+}
+@media (max-width: 600px) {
+    .contact-page-info { grid-template-columns: 1fr; }
+}
+
+
+
+/* =======================================================
+   RESPONSIVE FINAL
+   ======================================================= */
+
+@media (max-width: 1024px) {
+    .container { padding: 0 40px; }
+    .hero h1 { font-size: 3.5rem; }
+    .grid-treatments { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid .article:last-child { display: none; }
+    .trust-grid { gap: 40px; }
+}
+
+@media (max-width: 1300px) {
+    
+
+    /* 1. GENERAL & NAV */
+    /* 1. AIRE LATERAL UNIFICADO (TABLET Y MÓVIL) */
+    .container { 
+        padding-left: 30px !important; 
+        padding-right: 30px !important; 
+        width: 100% !important;
+    }
+    nav { height: 70px !important; padding: 0 !important; }
+    .nav-menu, .nav-cta .btn-outline { display: none !important; }
+    .container { padding: 0 25px !important; }
+    .section-padding { padding: 60px 0 !important; }
+
+    /* 2. HERO STACKED */
+    .hero { padding: 50px 0 !important; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; text-align: left !important; }
+    .hero h1 { font-size: 2.8rem !important; }
+    .hero-desc { border: none !important; padding: 0 !important; }
+    .hero-btns { flex-direction: column; }
+    .hero-btns .btn { width: 100%; text-align: center; }
+    .hero-img { height: 300px !important; }
+
+    /* 3. ARTÍCULOS (BLOG) - ESTILO APP */
+    .blog-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .blog-grid { display: flex !important; flex-direction: column !important; gap: 40px !important; }
+    .article { display: block !important; border-bottom: 1px solid #eee !important; padding-bottom: 30px !important; } /* Mostrar todos */
+    .article img { height: 250px !important; width: 100% !important; border-radius: 8px !important; box-shadow: 0 5px 15px rgba(0,0,0,0.05); filter: grayscale(0%) !important; }
+    .article h3 { font-size: 1.5rem !important; line-height: 1.2 !important; }
+    
+    /* 4. TRUST SECTION (Imagen arriba, texto abajo) */
+    .trust-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .trust-image img { filter: grayscale(0%) !important; }
+
+    /* 8. GALERÍA RESPONSIVE (Dentro del media query max-width: 900px) */
+    .gallery-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .gallery-desc { text-align: left; }
+    .gallery-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+    .gallery-item { height: 250px !important; } /* Altura uniforme en móvil */
+    .gallery-item .overlay { opacity: 1 !important; } /* Texto siempre visible en móvil */
+
+    /* 5. CONTACTO - INPUTS GIGANTES */
+.contact-layout { display: flex; flex-direction: column; gap: 40px; }    .form-box { padding: 30px 20px !important; border-radius: 8px !important; }
+    .contact-form input, .contact-form select { 
+        height: 60px !important; 
+        font-size: 16px !important; /* Evita zoom iOS */
+        background: #fff !important; 
+        border-radius: 8px !important; 
+        padding-left: 20px !important; 
+        border: 1px solid #ddd !important;
+    }
+    .contact-form button { height: 60px !important; font-size: 1.1rem !important; margin-top: 10px !important; }
+
+    /* 6. FAQS - LIMPIO */
+    .faq-section { 
+    background: var(--accent); 
+    margin-bottom: 100px; 
+    padding: 80px !important; /* Esto fuerza el aire lateral y vertical en la caja gris */
+    border-radius: 4px; /* Opcional: suaviza las esquinas del bloque gris */
+}.faq-accordion { border-top: 1px solid #eee; }
+    .faq-item { padding: 25px 0 !important; border-bottom: 1px solid #eee !important; }
+    .faq-item summary { font-size: 1.1rem !important; font-weight: 700 !important; padding-right: 10px; }
+    .faq-item summary span { font-size: 2rem !important; line-height: 0 !important; color: var(--primary); }
+    .faq-item details[open] div { padding-top: 20px !important; line-height: 1.6 !important; }
+
+    /* 7. FOOTER & EXTRAS */
+    .grid-treatments { grid-template-columns: 1fr !important; }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 40px !important; text-align: center !important; }
+    .footer-brand { justify-content: center; }
+    .footer-services { display: none; } /* Ocultar lista servicios en móvil para ahorrar espacio */
+    .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+
+    /* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+    .grid-treatments { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .grid-treatments { grid-template-columns: 1fr; }
+    .treatment-card { height: auto; min-height: 220px; }
+    .card-inner { padding: 30px; justify-content: center; }
+    
+    /* En móvil, resetear transformación para que sea natural */
+    .treatment-card:hover .card-inner, .treatment-card.active .card-inner {
+        transform: none;
+    }
+    /* En móvil el texto aparece sin desplazamiento exagerado */
+    .card-hidden { display: none; margin-top: 15px; transform: none; opacity: 1; }
+    .treatment-card.active .card-hidden { display: block; animation: fadeIn 0.4s; }
+}
+
+/* =======================================================
+   CORRECCIÓN FINAL: AIRE Y ORDEN (MÓVIL & TABLET)
+   ======================================================= */
+
+@media (max-width: 1300px) {
+
+    /* 1. REGLA DE ORO: Aire lateral sagrado */
+    .container {
+        padding-left: 30px !important;  /* Margen izquierdo generoso */
+        padding-right: 30px !important; /* Margen derecho generoso */
+        width: 100% !important;
+    }
+
+    /* 2. CONTACTO (Tu consulta en Terrassa) */
+    .contact-layout {
+        display: flex !important;
+        flex-direction: column !important; /* Apilar verticalmente */
+        gap: 50px !important; /* Separar Texto de Formulario */
+    }
+    
+    .contact-info {
+        padding-right: 0 !important;
+        text-align: left !important;
+    }
+    
+    .contact-info h2 {
+        font-size: 2.2rem !important; /* Ajustar tamaño título */
+        line-height: 1.2 !important;
+    }
+
+    /* 3. TRUST SECTION (Confianza) - Ordenar Texto e Imagen */
+    .trust-grid {
+        display: flex !important;
+        flex-direction: column-reverse !important; /* FOTO ARRIBA, TEXTO ABAJO (Más visual) */
+        gap: 40px !important;
+    }
+
+    .trust-content {
+        padding: 0 !important; /* Limpiar paddings extraños */
+    }
+    
+    /* Si prefieres texto arriba y foto abajo, borra "flex-direction: column-reverse" y pon "column" */
+
+    /* 4. GALERÍA - Cabecera con aire */
+    .gallery-header {
+        flex-direction: column !important; /* Título arriba, texto abajo */
+        align-items: flex-start !important;
+        gap: 20px !important;
+        margin-bottom: 40px !important;
+        text-align: left !important;
+    }
+
+    .gallery-desc {
+        text-align: left !important; /* Forzar alineación izquierda */
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        font-size: 1rem !important;
+        opacity: 0.8;
+    }
+
+    /* 5. ARTÍCULOS DESTACADOS (Blog Header) */
+    .blog-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+        margin-bottom: 40px !important;
+    }
+    
+    .read-more-link {
+        margin-top: 10px;
+        display: inline-block;
+    }
+
+    /* 6. FAQS (Preguntas frecuentes) - Respiración interna */
+    .faq-accordion {
+        margin-top: 20px !important;
+    }
+    
+    .faq-item {
+        padding: 25px 5px !important; /* 5px extra lateral para que no toque la línea */
+    }
+
+    .faq-item summary {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        padding-right: 20px; /* Espacio para que el texto no toque el signo + */
+    }
+
+    /* Ajuste de títulos grandes en móvil para que no asusten */
+    h2 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+    }
+
+}
+/* CIERRE DE LA REGLA DE MÓVIL (ESTA LLAVE FALTABA O ESTABA MAL PUESTA) */
+}
+
+/* =========================================
+   LENIS SMOOTH SCROLL (GLOBAL - FUERA DE MEDIA QUERIES)
+   ========================================= */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* =========================================
+   HAMBURGER & MOBILE MENU FIX
+   ========================================= */
+
+/* Estilos base del botón */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    width: 30px;
+    height: 20px;
+    position: relative;
+    z-index: 2000; /* Prioridad base */
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.hamburger .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary);
+    transition: all 0.3s ease-in-out;
+    transform-origin: center;
+}
+
+/* ANIMACIÓN DE LA X */
+/* Nota: Ajustamos la rotación y posición para que quede una X perfecta */
+.hamburger.active .bar:nth-child(1) { 
+    transform: translateY(9px) rotate(45deg); 
+}
+.hamburger.active .bar:nth-child(2) { 
+    opacity: 0; 
+    transform: scale(0);
+}
+.hamburger.active .bar:nth-child(3) { 
+    transform: translateY(-9px) rotate(-45deg); 
+}
+
+/* 2. EL MENÚ (OVERLAY): Estilos base invisibles */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98); 
+    backdrop-filter: blur(10px); 
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Estado inicial: Invisible pero con estilos cargados */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(-20px);
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Enlaces del menú móvil */
+.mobile-links { list-style: none; text-align: center; margin-bottom: 40px; }
+.mobile-links li { margin-bottom: 25px; opacity: 0; transform: translateY(20px); transition: 0.5s; }
+
+/* Animación en cascada */
+.mobile-nav-overlay.active .mobile-links li:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+
+.mobile-links a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.mobile-cta-box { opacity: 0; transition: 0.5s; transition-delay: 0.6s; width: 80%; max-width: 300px; }
+.mobile-nav-overlay.active .mobile-cta-box { opacity: 1; }
+
+
+/* =========================================
+   MEDIA QUERIES (MÓVIL) - LIMPIAS
+   ========================================= */
+@media (max-width: 1300px) {
+    
+    /* Mostrar Hamburguesa */
+    .hamburger { 
+        display: flex; 
+    }
+    
+    /* SOLUCIÓN AL PROBLEMA DE LA X INVISIBLE:
+       Cuando el menú está activo, hacemos que el botón tenga posición FIXED.
+       Esto lo saca del contexto del header y permite que su z-index (2000)
+       gane al del overlay (1500), manteniéndolo siempre visible y en la misma posición.
+    */
+    .hamburger.active {
+        position: fixed;
+        top: 35px; /* Ajustar según tu header padding */
+        right: 25px; /* Ajustar según tu container padding */
+        z-index: 2500; /* Superior al overlay */
+    }
+
+    /* Ocultar navegación escritorio */
+    .nav-menu, .nav-cta { display: none; }
+/* 2. EL MENÚ (OVERLAY): Estilos base invisibles */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98); 
+    backdrop-filter: blur(10px); 
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Estado inicial: Invisible pero con estilos cargados */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(-20px);
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Enlaces del menú móvil */
+.mobile-links { list-style: none; text-align: center; margin-bottom: 40px; }
+.mobile-links li { margin-bottom: 25px; opacity: 0; transform: translateY(20px); transition: 0.5s; }
+
+/* Animación en cascada */
+.mobile-nav-overlay.active .mobile-links li:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.mobile-nav-overlay.active .mobile-links li:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+
+.mobile-links a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.mobile-cta-box { opacity: 0; transition: 0.5s; transition-delay: 0.6s; width: 80%; max-width: 300px; }
+.mobile-nav-overlay.active .mobile-cta-box { opacity: 1; }
+}
+
+/* =========================================
+   BANNER DE TRANSICIÓN (PARALLAX)
+   ========================================= */
+.transition-banner {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    /* Imagen de fondo de alta calidad clínica */
+    background-image: url("img/nen.avif"); 
+    background-attachment: fixed; /* Esto crea el efecto Parallax premium */
+    background-position: center;
+    background-size: cover;
+    margin-top: 40px; /* Separación con el Hero */
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 148, 144, 0.90); /* Color corporativo de la clínica con 90% de opacidad */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-phrase {
+    color: #ffffff;
+    font-size: 2.8rem;
+    max-width: 900px;
+    line-height: 1.3;
+    font-weight: 300;
+    margin: 0 auto;
+}
+
+.banner-line {
+    width: 60px;
+    height: 2px;
+    background-color: #ffffff;
+    margin: 25px auto;
+    opacity: 0.7;
+}
+
+.banner-sub {
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+/* Ajustes para Móvil */
+@media (max-width: 768px) {
+    .transition-banner { 
+        height: 380px; 
+        background-attachment: scroll; /* iOS no siempre soporta parallax bien, lo quitamos por seguridad en móvil */
+    }
+    .banner-phrase { font-size: 1.8rem; }
+    .banner-sub { font-size: 0.9rem; letter-spacing: 2px; }
+}
+
+
+
+/* =========================================
+   PÁGINA DE TRACTAMENTS (NUEVA LIMPIA)
+   ========================================= */
+
+/* --- Hero con Imagen de Fondo Premium --- */
+.treatments-hero {
+    padding: 180px 0 100px 0; /* Más espacio para que luzca la foto */
+    background-image: 
+        linear-gradient(to bottom, rgba(0, 148, 143, 0.532), rgba(20, 20, 20, 0.95)), /* El turquesa de la clínica fundiendo a oscuro */
+        url('img/trat.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax elegante */
+    border-bottom: none;
+}
+
+.treatments-subtitle {
+    margin: 0 auto 15px auto;
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+.treatments-title {
+    font-size: 3.5rem; 
+    line-height: 1.1; 
+    letter-spacing: -1px; 
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.treatments-desc {
+    color: #e2e2e2; 
+    max-width: 600px; 
+    margin: 0 auto; 
+    font-size: 1.1rem;
+}
+
+/* --- Clases de Utilidad Extraídas --- */
+.text-center { text-align: center; }
+.nav-active { color: var(--primary) !important; font-weight: 700; }
+.btn-full { width: 100%; text-align: center; display: block; }
+.mobile-cta-margin { margin-top: 15px; }
+
+/* --- Grid de Tratamientos --- */
+.treatments-page-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.t-page-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.t-page-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    border-color: var(--primary);
+}
+
+.t-page-icon {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--accent);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 25px;
+}
+
+.t-page-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.t-page-card p {
+    color: var(--secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.t-page-link {
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(0, 148, 144, 0.3);
+    align-self: flex-start;
+    padding-bottom: 2px;
+    transition: 0.3s ease;
+}
+
+.t-page-link span { transition: 0.3s; display: inline-block; }
+.t-page-card:hover .t-page-link { border-color: var(--primary); }
+.t-page-card:hover .t-page-link span { transform: translateX(5px); }
+
+/* --- Tarjeta Destacada (Odontofobia) --- */
+.highlight-card {
+    background: var(--primary); 
+    border: none;
+}
+.highlight-card .t-page-icon {
+    color: #ffffff; 
+    background: rgba(255,255,255,0.2);
+}
+.highlight-card h3 { color: #ffffff; }
+.highlight-card p { color: #f0f0f0; }
+.highlight-card .t-page-link {
+    color: #ffffff; 
+    border-color: rgba(255,255,255,0.3);
+}
+.highlight-card:hover .t-page-link { border-color: #ffffff; }
+.highlight-card:hover { border-color: transparent; }
+
+/* --- CTA Final --- */
+.treatments-cta h2 {
+    font-size: 2.5rem; 
+    margin-bottom: 20px;
+}
+.treatments-cta p {
+    color: var(--secondary); 
+    max-width: 600px; 
+    margin: 0 auto 30px auto; 
+    font-size: 1.1rem;
+}
+
+/* --- Responsive para la cuadrícula --- */
+@media (max-width: 1050px) {
+    .treatments-page-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .treatments-page-grid { grid-template-columns: 1fr; gap: 20px; }
+    .t-page-card { padding: 30px 20px; }
+    .treatments-title { font-size: 2.8rem; }
+    .treatments-hero { padding: 120px 0 80px 0; background-attachment: scroll; }
+}
+
+/* =========================================
+   BOTÓN WHATSAPP FLOTANTE
+   ========================================= */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 2500;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float svg {
+    width: 35px;
+    height: 35px;
+    fill: currentColor;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0px 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+/* Ajustes WhatsApp Móvil */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .whatsapp-float svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* =========================================
+   NOVA SECCIÓ: LA CONSULTA (CAROUSEL)
+   ========================================= */
+.clinic-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Més espai per al carrusel */
+    gap: 60px;
+    align-items: center;
+}
+
+.clinic-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: var(--text-main);
+}
+
+.clinic-text p {
+    color: var(--secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.clinic-text strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Contenidor Swiper personalitzat */
+.clinic-carousel-wrapper {
+    width: 100%;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* Ombra suau 'Pro' */
+}
+
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 500px; /* Alçada fixa per uniformitat */
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Efecte zoom subtil a l'hover */
+.swiper-slide:hover img {
+    transform: scale(1.03);
+}
+
+/* Paginació del slider (punts) */
+.swiper-pagination-bullet-active {
+    background: var(--primary) !important;
+}
+
+/* Responsive per a la secció clínica */
+@media (max-width: 1024px) {
+    .clinic-layout {
+        grid-template-columns: 1fr; /* Apilar en tablet/mòbil */
+        gap: 40px;
+    }
+    
+    .clinic-carousel-wrapper {
+        order: -1; /* Posar fotos primer en mòbil si es vol, o treure aquesta línia */
+    }
+
+    .swiper-slide img {
+        height: 350px; /* Més baixet en mòbil */
+    }
+}

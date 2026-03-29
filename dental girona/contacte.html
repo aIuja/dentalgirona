@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacte - Dental Girona</title>
+    <meta name="description" content="Demana la teva cita a Dental Girona. Som al centre de la ciutat. Telèfon: 972 207 477.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .map-section {
+            width: 100%;
+            height: 450px;
+            filter: grayscale(100%); /* Mapa en blanc i negre per elegància */
+            transition: filter 0.5s ease;
+        }
+        .map-section:hover {
+            filter: grayscale(0%); /* Color en passar el ratolí */
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="brand">
+                    <img src="https://dentalgirona.com/wp-content/uploads/2022/12/loogo.png" alt="Dental Girona" style="max-width: 200px;">
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="nosaltres.html">Nosaltres</a></li>
+                    <li><a href="especialitats.html">Especialitats</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                </ul>
+                
+                <div class="nav-cta">
+                    <a href="contacte.html" class="btn btn-primary">Demanar Cita</a>
+                    <a href="tel:972207477" class="btn btn-outline">972 207 477</a>
+                </div>
+
+                <div class="hamburger">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay">
+        <ul class="mobile-links">
+            <li><a href="nosaltres.html" class="menu-link">Nosaltres</a></li>
+            <li><a href="especialitats.html" class="menu-link">Especialitats</a></li>
+            <li><a href="contacte.html" class="menu-link">Contacte</a></li>
+        </ul>
+    </div>
+
+<section class="page-hero">
+    <div class="hero-overlay"></div>
+    <div class="container" data-aos="fade-up">
+        <span class="subtitle">Atenció al pacient</span>
+        <h1>Parlem del teu somriure?</h1>
+        <p>
+            Reserva la teva visita o fes-nos qualsevol consulta. <br>
+            El nostre equip et respondrà amb la major brevetat possible.
+        </p>
+    </div>
+</section>
+
+    <section class="section-padding container">
+        <div class="contact-page-layout">
+            
+            <div class="contact-page-info" data-aos="fade-right">
+                
+                <div class="info-block">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">On Som</h4>
+                    <p style="font-size: 1.1rem; line-height: 1.6;">
+                        <strong>Clínica Dental Girona</strong><br>
+                        Carrer del Nord, 17, 1r 2a<br>
+                        17001 Girona
+                    </p>
+                    <a href="https://maps.app.goo.gl/XXXXXX" target="_blank" class="info-link" style="font-size: 0.9rem; margin-top: 10px; display: inline-block;">Obrir a Google Maps -></a>
+                </div>
+
+                <div class="info-block" style="margin-top: 40px;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">Contacte Directe</h4>
+                    <p>Telèfon: <a href="tel:972207477" style="color: var(--text-main); font-weight: 600;">972 207 477</a></p>
+                    <p>Email: <a href="mailto:info@dentalgirona.com" style="color: var(--text-main);">info@dentalgirona.com</a></p>
+                </div>
+
+                <div class="info-block" style="margin-top: 40px;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">Horari d'Atenció</h4>
+                    <ul style="list-style: none; padding: 0; color: var(--secondary);">
+                        <li style="margin-bottom: 8px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+                            <span>Dilluns - Divendres</span>
+                            <strong>09:00 - 21:00</strong>
+                        </li>
+                        <li style="display: flex; justify-content: space-between;">
+                            <span>Dissabtes</span>
+                            <strong>09:00 - 14:00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="contact-page-form" data-aos="fade-left">
+                <div style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                    <h3 style="margin-bottom: 30px; font-weight: 400;">Envia'ns un missatge</h3>
+                    
+                    <form class="premium-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <input type="text" id="nom" required placeholder=" ">
+                                <label for="nom">Nom i Cognoms</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="tel" required placeholder=" ">
+                                <label for="tel">Telèfon</label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="email" id="email" required placeholder=" ">
+                            <label for="email">Correu Electrònic</label>
+                        </div>
+
+                        <div class="input-group">
+                            <select id="motiu" style="width: 100%; border: none; border-bottom: 1px solid #ccc; padding: 10px 0; background: transparent; outline: none; color: var(--text-main);">
+                                <option value="" disabled selected>Motiu de la consulta</option>
+                                <option value="primera">Primera Visita / Revisió</option>
+                                <option value="urgencia">Urgència / Dolor</option>
+                                <option value="estetica">Estètica Dental / Ortodòncia</option>
+                                <option value="infantil">Odontopediatria (Nens)</option>
+                                <option value="altres">Altres consultes</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" style="margin-top: 30px;">
+                            <textarea id="missatge" rows="4" required placeholder=" " style="width: 100%; border: none; border-bottom: 1px solid #ccc; background: transparent; outline: none;"></textarea>
+                            <label for="missatge">Com et podem ajudar?</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Sol·licitar Cita</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2965.267372275686!2d2.8214!3d41.983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bae72798c8fdab%3A0x0!2zQ2FycmVyIGRlbCBOb3JkLCAxNywgMTcwMDEgR2lyb25h!5e0!3m2!1sca!2ses!4v1600000000000!5m2!1sca!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <a href="https://api.whatsapp.com/send?phone=34600000000&text=Hola,%20vull%20demanar%20cita%20a%20Dental%20Girona" class="whatsapp-float" target="_blank" style="position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; transition: transform 0.3s;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <footer>
+        <div class="container footer-grid">
+            
+            <div class="footer-col">
+                <h4 class="footer-title">dental girona</h4>
+                <ul class="footer-links">
+                    <li><a href="la-consulta.html">la consulta</a></li>
+                    <li><a href="nosaltres.html">nosaltres</a></li>
+                    <li><a href="especialitats.html">especialitats</a></li>
+                    <li><a href="contacte.html">contacte</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">contacte</h4>
+                <div class="footer-info">
+                    <p>nord, 17 1r. 2a.</p>
+                    <p>17001 girona</p>
+                    <p><a href="tel:972207477">972 207 477</a></p>
+                    <p><a href="mailto:info@dentalgirona.com">info@dentalgirona.com</a></p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">horaris</h4>
+                <div class="footer-info">
+                    <p>dilluns a divendres<br><span class="time-slot">de 9h a 21h</span></p>
+                    <p style="margin-top: 15px;">dissabtes<br><span class="time-slot">de 9h a 14h</span></p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">+ info</h4>
+                <ul class="footer-links">
+                    <li><a href="#">avís legal</a></li>
+                    <li><a href="#">política de cookies</a></li>
+                    <li><a href="#">política de privacitat</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <span>© 2026 Dental Girona</span>
+            <a href="#" class="cookies-link">Cookies settings</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
